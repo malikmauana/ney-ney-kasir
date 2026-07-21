@@ -541,6 +541,99 @@ table tbody tr:hover {
     color: var(--white);
 }
 
+/* Cost Price Section */
+.costprice-container {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+}
+
+.costprice-container h2 {
+    color: var(--primary-pink);
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.add-costprice-form {
+    background: linear-gradient(135deg, var(--cream) 0%, var(--dark-cream) 100%);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 2px solid var(--light-pink);
+}
+
+.add-costprice-form h3 {
+    color: var(--primary-pink);
+    margin-bottom: 15px;
+}
+
+.costprice-table {
+    margin-bottom: 25px;
+}
+
+.costprice-table h3 {
+    color: var(--primary-pink);
+    margin-bottom: 15px;
+}
+
+.costprice-summary {
+    margin-top: 25px;
+}
+
+.costprice-summary h3 {
+    color: var(--primary-pink);
+    margin-bottom: 15px;
+}
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.summary-card {
+    background: linear-gradient(135deg, var(--cream) 0%, var(--dark-cream) 100%);
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid var(--light-pink);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.summary-card.profit {
+    background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+    border-color: var(--success);
+}
+
+.summary-card i {
+    font-size: 32px;
+    color: var(--primary-pink);
+}
+
+.summary-card.profit i {
+    color: var(--success);
+}
+
+.summary-card p {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 5px;
+}
+
+.summary-card h3 {
+    font-size: 18px;
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+.summary-card.profit h3 {
+    color: var(--success);
+}
+
 /* Modal Section */
 .modal-container {
     background: var(--white);
@@ -902,6 +995,10 @@ table tbody tr:hover {
     .stat-content h3 {
         font-size: 18px;
     }
+
+    .summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 @media (max-width: 480px) {
@@ -941,6 +1038,10 @@ table tbody tr:hover {
     table th,
     table td {
         padding: 8px;
+    }
+
+    .summary-cards {
+        grid-template-columns: 1fr;
     }
 }
 
