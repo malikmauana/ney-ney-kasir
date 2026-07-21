@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Joke Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="joke-card">
+            <!-- Header -->
+            <div class="header">
+                <i class="fas fa-laugh-beam"></i>
+                <h1>Joke Generator</h1>
+                <p>Get random jokes to brighten your day!</p>
+            </div>
+
+            <!-- Joke Display -->
+            <div class="joke-display">
+                <div class="joke-type" id="jokeType">Programming Joke</div>
+                <div class="joke-text" id="jokeText">
+                    <p>Click the button below to get a joke...</p>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button class="btn btn-primary" id="getJokeBtn">
+                    <i class="fas fa-dice"></i> Get a Joke
+                </button>
+                <button class="btn btn-secondary" id="shareBtn">
+                    <i class="fas fa-share-alt"></i> Share
+                </button>
+                <button class="btn btn-tertiary" id="copyBtn">
+                    <i class="fas fa-copy"></i> Copy
+                </button>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Loading joke...</p>
+            </div>
+
+            <!-- Category Selection -->
+            <div class="category-section">
+                <label for="category"><i class="fas fa-filter"></i> Select Category:</label>
+                <select id="category" class="category-select">
+                    <option value="random">Random (All)</option>
+                    <option value="programming">Programming</option>
+                    <option value="knock-knock">Knock Knock</option>
+                    <option value="general">General</option>
+                </select>
+            </div>
+
+            <!-- Joke History -->
+            <div class="history-section">
+                <h3><i class="fas fa-history"></i> Recent Jokes</h3>
+                <div class="joke-history" id="jokeHistory">
+                    <p class="empty-message">No jokes yet. Get started!</p>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-section">
+                <div class="stat-item">
+                    <i class="fas fa-laugh-wink"></i>
+                    <div>
+                        <p>Total Jokes</p>
+                        <h3 id="totalJokes">0</h3>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-heart"></i>
+                    <div>
+                        <p>Favorites</p>
+                        <h3 id="favoriteCount">0</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
