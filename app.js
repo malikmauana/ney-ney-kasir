@@ -10,6 +10,7 @@ let products = [
     { id: 8, name: 'Smoothie Berry', price: 22000, stock: 40, icon: '🫐' },
 ];
 
+let costPrices = []; // { productId, costPrice }
 let cart = [];
 let transactions = [];
 let initialModal = 0;
@@ -20,6 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
     loadFromStorage();
     renderProducts();
     renderProductsTable();
+    renderCostPriceDropdown();
+    renderCostPriceTable();
     setupEventListeners();
     updateDisplay();
 });
@@ -52,6 +55,13 @@ function switchTab(e) {
     // Show selected tab
     document.getElementById(tabName).classList.add('active');
     e.currentTarget.classList.add('active');
+    
+    // Update specific displays when switching to costprice tab
+    if (tabName === 'costprice') {
+        renderCostPriceDropdown();
+        renderCostPriceTable();
+        updateCostPriceSummary();
+    }
 }
 
 // Product Management
@@ -119,6 +129,7 @@ function addProduct() {
     saveToStorage();
     renderProducts();
     renderProductsTable();
+    renderCostPriceDropdown();
     
     // Clear form
     document.getElementById('productName').value = '';
@@ -132,9 +143,12 @@ function addProduct() {
 function deleteProduct(id) {
     if (confirm('Yakin ingin menghapus produk ini?')) {
         products = products.filter(p => p.id !== id);
+        costPrices = costPrices.filter(cp => cp.productId !== id);
         saveToStorage();
         renderProducts();
         renderProductsTable();
+        renderCostPriceDropdown();
+        renderCostPriceTable();
     }
 }
 
@@ -155,7 +169,120 @@ function editProduct(id) {
         saveToStorage();
         renderProducts();
         renderProductsTable();
+        renderCostPriceTable();
     }
+}
+
+// Cost Price Management
+function renderCostPriceDropdown() {
+    const select = document.getElementById('costpriceProduct');
+    select.innerHTML = '<option value="">-- Pilih Produk --</option>';
+    
+    products.forEach(product => {
+        const option = document.createElement('option');
+        option.value = product.id;
+        option.textContent = `${product.icon} ${product.name}`;
+        select.appendChild(option);
+    });
+}
+
+function renderCostPriceTable() {
+    const tbody = document.getElementById('costpriceTable');
+    tbody.innerHTML = '';
+    
+    products.forEach(product => {
+        const costPrice = costPrices.find(cp => cp.productId === product.id);
+        const costAmount = costPrice ? costPrice.costPrice : 0;
+        const profit = product.price - costAmount;
+        const margin = costAmount > 0 ? ((profit / product.price) * 100).toFixed(1) : 0;
+        
+        const row = tbody.insertRow();
+        row.innerHTML = `
+            <td class="icon-cell">${product.icon}</td>
+            <td>${product.name}</td>
+            <td>Rp ${formatPrice(costAmount)}</td>
+            <td>Rp ${formatPrice(product.price)}</td>
+            <td style="color: ${profit > 0 ? '#4caf50' : '#f44336'}; font-weight: 600;">Rp ${formatPrice(profit)}</td>
+            <td>${margin}%</td>
+            <td>
+                <div class="table-actions">
+                    ${costPrice ? `<button class="delete-btn" onclick="deleteCostPrice(${product.id})">Hapus</button>` : '<span style="color: #999; font-size: 11px;">-</span>'}
+                </div>
+            </td>
+        `;
+    });
+}
+
+function addCostPrice() {
+    const productId = parseInt(document.getElementById('costpriceProduct').value);
+    const costAmount = parseFloat(document.getElementById('costpriceAmount').value);
+    
+    if (!productId || !costAmount || costAmount <= 0) {
+        alert('Pilih produk dan masukkan harga modal yang valid!');
+        return;
+    }
+    
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
+    
+    if (costAmount > product.price) {
+        alert('Harga modal tidak boleh lebih dari harga jual!');
+        return;
+    }
+    
+    // Check if already exists
+    const existingIndex = costPrices.findIndex(cp => cp.productId === productId);
+    
+    if (existingIndex > -1) {
+        costPrices[existingIndex].costPrice = costAmount;
+    } else {
+        costPrices.push({
+            productId,
+            costPrice: costAmount
+        });
+    }
+    
+    saveToStorage();
+    renderCostPriceTable();
+    updateCostPriceSummary();
+    
+    // Clear form
+    document.getElementById('costpriceProduct').value = '';
+    document.getElementById('costpriceAmount').value = '';
+    
+    alert('Harga modal berhasil disimpan!');
+}
+
+function deleteCostPrice(productId) {
+    if (confirm('Hapus harga modal produk ini?')) {
+        costPrices = costPrices.filter(cp => cp.productId !== productId);
+        saveToStorage();
+        renderCostPriceTable();
+        updateCostPriceSummary();
+    }
+}
+
+function updateCostPriceSummary() {
+    const productsWithCost = costPrices.length;
+    const totalCost = costPrices.reduce((sum, cp) => sum + cp.costPrice, 0);
+    
+    let totalProfit = 0;
+    let avgMargin = 0;
+    
+    if (productsWithCost > 0) {
+        costPrices.forEach(cp => {
+            const product = products.find(p => p.id === cp.productId);
+            if (product) {
+                totalProfit += (product.price - cp.costPrice);
+            }
+        });
+        avgMargin = (totalProfit / (totalCost || 1)) * 100;
+    }
+    
+    document.getElementById('totalProductsCost').textContent = productsWithCost;
+    document.getElementById('totalModalCost').textContent = `Rp ${formatPrice(totalCost)}`;
+    document.getElementById('avgMarginCost').textContent = `${avgMargin.toFixed(1)}%`;
+    document.getElementById('totalProfitPerUnit').textContent = `Rp ${formatPrice(totalProfit)}`;
 }
 
 // Cart Management
@@ -475,6 +602,7 @@ function formatPrice(price) {
 // Storage
 function saveToStorage() {
     localStorage.setItem('neyney_products', JSON.stringify(products));
+    localStorage.setItem('neyney_costprices', JSON.stringify(costPrices));
     localStorage.setItem('neyney_transactions', JSON.stringify(transactions));
     localStorage.setItem('neyney_initialModal', initialModal);
     localStorage.setItem('neyney_totalRevenue', totalRevenue);
@@ -482,11 +610,13 @@ function saveToStorage() {
 
 function loadFromStorage() {
     const savedProducts = localStorage.getItem('neyney_products');
+    const savedCostPrices = localStorage.getItem('neyney_costprices');
     const savedTransactions = localStorage.getItem('neyney_transactions');
     const savedModal = localStorage.getItem('neyney_initialModal');
     const savedRevenue = localStorage.getItem('neyney_totalRevenue');
     
     if (savedProducts) products = JSON.parse(savedProducts);
+    if (savedCostPrices) costPrices = JSON.parse(savedCostPrices);
     if (savedTransactions) transactions = JSON.parse(savedTransactions);
     if (savedModal) initialModal = parseFloat(savedModal);
     if (savedRevenue) totalRevenue = parseFloat(savedRevenue);
