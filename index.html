@@ -19,6 +19,7 @@
             <nav class="menu">
                 <button class="menu-btn active" data-tab="pos"><i class="fas fa-cash-register"></i> Kasir</button>
                 <button class="menu-btn" data-tab="inventory"><i class="fas fa-boxes"></i> Inventori</button>
+                <button class="menu-btn" data-tab="costprice"><i class="fas fa-tags"></i> Harga Modal</button>
                 <button class="menu-btn" data-tab="modal"><i class="fas fa-money-bill-wave"></i> Modal</button>
                 <button class="menu-btn" data-tab="reports"><i class="fas fa-chart-bar"></i> Laporan</button>
             </nav>
@@ -105,6 +106,78 @@
                                 <!-- Products akan dimuat dari JavaScript -->
                             </tbody>
                         </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cost Price Tab -->
+            <section id="costprice" class="tab-content">
+                <div class="costprice-container">
+                    <h2><i class="fas fa-tags"></i> Manajemen Harga Modal</h2>
+                    
+                    <div class="add-costprice-form">
+                        <h3>Input Harga Modal Produk</h3>
+                        <div class="form-grid">
+                            <select id="costpriceProduct" class="form-input">
+                                <option value="">-- Pilih Produk --</option>
+                            </select>
+                            <input type="number" id="costpriceAmount" placeholder="Harga Modal (Rp)" class="form-input">
+                            <button class="btn btn-primary" onclick="addCostPrice()" style="grid-column: span 2;"><i class="fas fa-plus"></i> Simpan Harga Modal</button>
+                        </div>
+                    </div>
+
+                    <div class="costprice-table">
+                        <h3>Daftar Harga Modal</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Icon</th>
+                                    <th>Nama Produk</th>
+                                    <th>Harga Modal</th>
+                                    <th>Harga Jual</th>
+                                    <th>Profit/Unit</th>
+                                    <th>Margin (%)</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="costpriceTable">
+                                <!-- Cost prices akan dimuat dari JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="costprice-summary">
+                        <h3>Ringkasan Profit</h3>
+                        <div class="summary-cards">
+                            <div class="summary-card">
+                                <i class="fas fa-cube"></i>
+                                <div>
+                                    <p>Total Produk</p>
+                                    <h3 id="totalProductsCost">0</h3>
+                                </div>
+                            </div>
+                            <div class="summary-card">
+                                <i class="fas fa-coins"></i>
+                                <div>
+                                    <p>Total Modal</p>
+                                    <h3 id="totalModalCost">Rp 0</h3>
+                                </div>
+                            </div>
+                            <div class="summary-card">
+                                <i class="fas fa-chart-line"></i>
+                                <div>
+                                    <p>Rata-rata Margin</p>
+                                    <h3 id="avgMarginCost">0 %</h3>
+                                </div>
+                            </div>
+                            <div class="summary-card profit">
+                                <i class="fas fa-trophy"></i>
+                                <div>
+                                    <p>Total Profit/Unit</p>
+                                    <h3 id="totalProfitPerUnit">Rp 0</h3>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
